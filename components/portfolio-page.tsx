@@ -137,76 +137,6 @@ const services: Service[] = [
   },
 ];
 
-const projects: Project[] = [
-  {
-    title: "Tommy's Gadget",
-    category: "Brand Identity",
-    description:
-      "A complete visual identity presentation for a modern gadget brand, built to communicate innovation, trust, and a clean tech-forward presence across multiple branded touchpoints.",
-    images: [
-      "/assets/Tommys-gadget-1.jpg",
-      "/assets/Tommys-gadget-2.jpg",
-      "/assets/Tommys-gadget-3.jpg",
-      "/assets/Tommys-gadget-4.jpg",
-      "/assets/Tommys-gadget-5.jpg",
-      "/assets/Tommys-gadget-6.jpg",
-      "/assets/Tommys-gadget-7.jpg",
-      "/assets/Tommys-gadget-8.jpg",
-      "/assets/Tommys-gadget-9.jpg",
-      "/assets/Tommys-gadget-10.jpg",
-    ],
-  },
-  {
-    title: "FADLUX",
-    category: "Brand Identity",
-    description:
-      "A luxury-inspired identity system with refined typography, premium visual direction, and polished presentation assets created for a sophisticated audience.",
-    images: [
-      "/assets/Fadlux-1.jpg",
-      "/assets/Fadlux-2.jpg",
-      "/assets/Fadlux-3.jpg",
-      "/assets/Fadlux-4.jpg",
-      "/assets/Fadlux-5.jpg",
-      "/assets/Fadlux-6.jpg",
-    ],
-  },
-  {
-    title: "Adebeez Global Services",
-    category: "Logo Design",
-    description:
-      "A clean corporate logo and supporting branding assets designed to express credibility, professionalism, and global business reach.",
-    images: ["/assets/ADEBEEZ-1.jpg", "/assets/ADEBEEZ-2.jpg"],
-  },
-  {
-    title: "Ominik Fashion",
-    category: "Logo Design",
-    description:
-      "A bold fashion identity crafted to improve recognition and give the brand a stronger visual signature across logo and banner applications.",
-    images: ["/assets/OMINIK-FASHION-1.jpg", "/assets/OMINIK-FASHION-2.jpg"],
-  },
-  {
-    title: "Scent of Grace",
-    category: "Logo Design",
-    description:
-      "A refined and elegant logo direction for a perfume brand, shaped to reflect luxury, softness, and premium appeal in both mark and presentation.",
-    images: ["/assets/SCENTS-OF-GRACE-1.jpg", "/assets/SCENTS-OF-GRACE-2.jpg"],
-  },
-  {
-    title: "Shegxy Footwear",
-    category: "Logo Design",
-    description:
-      "A modern footwear identity designed to feel energetic, stylish, and commercially strong, supported by both logo and banner asset previews.",
-    images: ["/assets/shegxy-footwear-1.jpg", "/assets/shegxy-footwear-2.jpg"],
-  },
-];
-
-const stats = [
-  { label: "Core Services", value: "5+" },
-  { label: "Featured Projects", value: "6" },
-  { label: "Design Direction", value: "Bold" },
-  { label: "Brand Focus", value: "Premium" },
-] as const;
-
 const contactDetails = {
   phone: "+2347084992123",
   whatsapp: "+2347084992123",
@@ -223,7 +153,13 @@ const navItems = [
   ["Contact", "#contact"],
 ] as const;
 
-export default function PortfolioPage() {
+export default function PortfolioPage({ projects }: { projects: Project[] }) {
+  const stats = [
+  { label: "Core Services", value: "5+" },
+  { label: "Featured Projects", value: String(projects.length) },
+  { label: "Design Direction", value: "Bold" },
+  { label: "Brand Focus", value: "Premium" },
+] as const;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProjectIndex, setSelectedProjectIndex] = useState<number | null>(null);
